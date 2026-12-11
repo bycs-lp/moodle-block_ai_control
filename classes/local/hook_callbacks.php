@@ -159,6 +159,12 @@ class hook_callbacks {
             return;
         }
 
+        // Internal purposes cannot be enabled in the course, they are only used by purposes which already have been checked.
+        // Older local_ai_manager versions do not know internal purposes yet.
+        if (method_exists($hook->get_purpose(), 'is_internal') && $hook->get_purpose()->is_internal()) {
+            return;
+        }
+
         if (!in_array($hook->get_purpose()->get_plugin_name(), $aiconfig->get_enabledpurposes())) {
             $hook->set_access_allowed(
                 false,
